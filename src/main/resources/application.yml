@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: beatbase
+  # ---------------------------------------------------------------- PostgreSQL
+  datasource:
+    # reWriteBatchedInserts: Der Treiber fasst gebatchte INSERTs zu Multi-Row-INSERTs zusammen
+    url: jdbc:postgresql://localhost:15432/beatbase?reWriteBatchedInserts=true
+    username: beatbase
+    password: beatbase
+    hikari:
+      maximum-pool-size: 20
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # Schema kommt ausschließlich von Flyway
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 1000        # JDBC-Batching für INSERT/UPDATE
+          time_zone: UTC
+        order_inserts: true       # INSERTs nach Tabelle sortieren, damit lange Batches entstehen
+        order_updates: true
+        id:
+          optimizer:
+            pooled:
+              preferred: pooled-lo   # nextval = v reserviert IDs v..v+999 (auch vom JDBC-Seeder genutzt)
+  flyway:
+    enabled: true
+  # ---------------------------------------------------------------- MongoDB
+  data:
+    mongodb:
+      # Single-Node-Replica-Set (nötig für Change Streams), daher directConnection
+      uri: mongodb://localhost:37017/beatbase?directConnection=true
+  mvc:
+    async:
+      request-timeout: -1
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json
+
+beatbase:
+  mongo:
+    ref-database: beatbase_ref
+  results-dir: results
+  live:
+    enabled: true
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.orm.deprecation: ERROR
+    org.mongodb.driver: WARN

@@ -1,0 +1,6 @@
+# Profil "mongo-referencing" (Bonus B2): normalisierte Collections users/artists/tracks/playlists
+# in der eigenen Datenbank beatbase_ref.
+beatbase:
+  profile-note: mongo-referencing
+  mongo:
+    ref-database: beatbase_ref

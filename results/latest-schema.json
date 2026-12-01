@@ -1,0 +1,100 @@
+{
+  "kind" : "schema",
+  "label" : "docker",
+  "startedAt" : "2026-11-30T19:34:18.900837262Z",
+  "finishedAt" : "2026-11-30T19:35:13.951345171Z",
+  "config" : {
+    "scales" : [ 1000, 10000, 100000 ],
+    "variants" : [ "RELATIONAL", "MONGO_EMBEDDED", "MONGO_REFERENCING" ],
+    "runs" : 5,
+    "writeRuns" : 3,
+    "deleteRuns" : 3,
+    "nPlusOneMaxScale" : 1000,
+    "warmupScale" : 1000,
+    "country" : "AT",
+    "label" : "docker"
+  },
+  "environment" : {
+    "java" : "Eclipse Adoptium 21.0.13.1",
+    "os" : "Linux amd64",
+    "cpus" : "20",
+    "maxHeapMb" : "6144",
+    "postgres" : "16.16 (Debian 16.16-1.pgdg13+1)",
+    "mongodb" : "7.0.48",
+    "mongoHost" : "mongo:27017"
+  },
+  "measurements" : [ {
+    "group" : "schema",
+    "operation" : "Insert (Bulk)",
+    "scale" : 1000,
+    "variant" : "ohne-validator",
+    "samplesMs" : [ 60.672264, 72.323784, 52.831529 ],
+    "resultCount" : 1000,
+    "min" : 52.831529,
+    "max" : 72.323784,
+    "mean" : 61.942525666666675,
+    "median" : 60.672264,
+    "stdDev" : 8.008211401330858
+  }, {
+    "group" : "schema",
+    "operation" : "Insert (Bulk)",
+    "scale" : 1000,
+    "variant" : "mit-validator",
+    "samplesMs" : [ 79.779353, 79.281597, 72.051313 ],
+    "resultCount" : 1000,
+    "min" : 72.051313,
+    "max" : 79.779353,
+    "mean" : 77.037421,
+    "median" : 79.281597,
+    "stdDev" : 3.5315619773344906
+  }, {
+    "group" : "schema",
+    "operation" : "Insert (Bulk)",
+    "scale" : 10000,
+    "variant" : "ohne-validator",
+    "samplesMs" : [ 560.669846, 564.174214, 586.082666 ],
+    "resultCount" : 10000,
+    "min" : 560.669846,
+    "max" : 586.082666,
+    "mean" : 570.3089086666668,
+    "median" : 564.174214,
+    "stdDev" : 11.245108983554331
+  }, {
+    "group" : "schema",
+    "operation" : "Insert (Bulk)",
+    "scale" : 10000,
+    "variant" : "mit-validator",
+    "samplesMs" : [ 776.706511, 777.099579, 793.513637 ],
+    "resultCount" : 10000,
+    "min" : 776.706511,
+    "max" : 793.513637,
+    "mean" : 782.4399090000001,
+    "median" : 777.099579,
+    "stdDev" : 7.831952267331758
+  }, {
+    "group" : "schema",
+    "operation" : "Insert (Bulk)",
+    "scale" : 100000,
+    "variant" : "ohne-validator",
+    "samplesMs" : [ 6619.411719, 6741.134551, 6658.112487 ],
+    "resultCount" : 100000,
+    "min" : 6619.411719,
+    "max" : 6741.134551,
+    "mean" : 6672.886252333334,
+    "median" : 6658.112487,
+    "stdDev" : 50.77932692292783
+  }, {
+    "group" : "schema",
+    "operation" : "Insert (Bulk)",
+    "scale" : 100000,
+    "variant" : "mit-validator",
+    "samplesMs" : [ 8676.980451, 8328.94256, 8929.265166 ],
+    "resultCount" : 100000,
+    "min" : 8328.94256,
+    "max" : 8929.265166,
+    "mean" : 8645.062725666665,
+    "median" : 8676.980451,
+    "stdDev" : 246.11767336174555
+  } ],
+  "extras" : [ ]
+}

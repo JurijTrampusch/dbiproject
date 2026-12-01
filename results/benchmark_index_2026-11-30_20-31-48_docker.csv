@@ -1,0 +1,49 @@
+Gruppe;Operation;Skalierung;Variante;Median (ms);Mittelwert (ms);Min (ms);Max (ms);StdAbw (ms);Läufe;Ergebnis-Anzahl
+index;Insert (Bulk);10000;none;620,584;765,479;620,355;1055,499;205,075;3;10000
+index;Find b) Filter (public, AT);10000;none;42,308;42,652;40,485;45,998;1,832;5;1045
+index;Find c) Filter + Projektion;10000;none;8,566;9,141;8,460;11,015;0,969;5;1045
+index;Find d) Filter + Projektion + Sort;10000;none;9,082;9,278;8,855;9,925;0,434;5;1045
+index;Find Playlists mit Künstler X (count);10000;none;22,274;23,518;21,239;26,620;2,322;5;562
+index;Update mit Filter (Owner);10000;none;8,734;8,852;7,994;9,697;0,609;5;14
+index;Update Künstler umbenennen;10000;none;30,799;33,194;30,291;42,460;4,655;5;562
+index;Delete mit Filter (trackCount < 8);10000;none;16,700;16,700;16,700;16,700;0,000;1;1161
+index;Insert (Bulk);10000;single;964,070;945,812;898,776;974,590;33,535;3;10000
+index;Find b) Filter (public, AT);10000;single;33,756;33,602;32,453;34,901;0,829;5;1045
+index;Find c) Filter + Projektion;10000;single;10,136;11,126;5,914;19,702;5,077;5;1045
+index;Find d) Filter + Projektion + Sort;10000;single;16,417;17,172;15,973;20,534;1,692;5;1045
+index;Find Playlists mit Künstler X (count);10000;single;1,303;1,530;1,135;2,371;0,461;5;562
+index;Update mit Filter (Owner);10000;single;4,683;4,538;3,580;5,294;0,640;5;14
+index;Update Künstler umbenennen;10000;single;17,092;17,604;17,007;18,541;0,674;5;562
+index;Delete mit Filter (trackCount < 8);10000;single;43,216;43,216;43,216;43,216;0,000;1;1161
+index;Insert (Bulk);10000;compound;963,554;991,216;947,382;1062,711;50,984;3;10000
+index;Find b) Filter (public, AT);10000;compound;34,242;33,903;32,738;34,824;0,766;5;1045
+index;Find c) Filter + Projektion;10000;compound;5,683;6,056;5,543;7,765;0,857;5;1045
+index;Find d) Filter + Projektion + Sort;10000;compound;5,721;5,891;5,393;6,849;0,504;5;1045
+index;Find Playlists mit Künstler X (count);10000;compound;0,994;1,198;0,791;2,116;0,472;5;562
+index;Update mit Filter (Owner);10000;compound;3,892;3,936;3,468;4,255;0,278;5;14
+index;Update Künstler umbenennen;10000;compound;20,907;20,425;18,056;22,178;1,574;5;562
+index;Delete mit Filter (trackCount < 8);10000;compound;56,601;56,601;56,601;56,601;0,000;1;1161
+index;Insert (Bulk);100000;none;6870,788;6859,479;6621,533;7086,115;189,833;3;100000
+index;Find b) Filter (public, AT);100000;none;356,459;362,921;339,404;405,448;22,803;5;10762
+index;Find c) Filter + Projektion;100000;none;57,761;58,630;56,970;62,736;2,087;5;10762
+index;Find d) Filter + Projektion + Sort;100000;none;65,539;65,297;64,254;66,201;0,859;5;10762
+index;Find Playlists mit Künstler X (count);100000;none;210,753;212,353;207,613;217,382;3,952;5;558
+index;Update mit Filter (Owner);100000;none;45,122;44,925;42,489;46,857;1,409;5;16
+index;Update Künstler umbenennen;100000;none;220,794;227,396;218,380;251,357;12,412;5;558
+index;Delete mit Filter (trackCount < 8);100000;none;144,339;144,339;144,339;144,339;0,000;1;11477
+index;Insert (Bulk);100000;single;13709,206;13819,549;13656,475;14092,966;194,530;3;100000
+index;Find b) Filter (public, AT);100000;single;345,599;354,488;332,866;403,495;25,028;5;10762
+index;Find c) Filter + Projektion;100000;single;32,295;34,433;31,139;40,936;3,583;5;10762
+index;Find d) Filter + Projektion + Sort;100000;single;208,495;217,628;206,985;236,246;12,298;5;10762
+index;Find Playlists mit Künstler X (count);100000;single;1,186;1,272;0,770;2,237;0,507;5;558
+index;Update mit Filter (Owner);100000;single;4,314;4,197;3,612;4,506;0,322;5;16
+index;Update Künstler umbenennen;100000;single;17,847;18,061;17,444;18,919;0,527;5;558
+index;Delete mit Filter (trackCount < 8);100000;single;801,241;801,241;801,241;801,241;0,000;1;11477
+index;Insert (Bulk);100000;compound;14185,842;14249,879;14150,242;14413,553;116,644;3;100000
+index;Find b) Filter (public, AT);100000;compound;333,222;339,722;326,424;367,192;14,519;5;10762
+index;Find c) Filter + Projektion;100000;compound;35,841;36,432;34,423;38,885;1,922;5;10762
+index;Find d) Filter + Projektion + Sort;100000;compound;35,349;36,030;34,302;39,155;1,796;5;10762
+index;Find Playlists mit Künstler X (count);100000;compound;0,764;1,010;0,635;1,995;0,506;5;558
+index;Update mit Filter (Owner);100000;compound;3,923;4,297;3,582;5,521;0,692;5;16
+index;Update Künstler umbenennen;100000;compound;17,756;17,832;17,259;18,457;0,410;5;558
+index;Delete mit Filter (trackCount < 8);100000;compound;906,803;906,803;906,803;906,803;0,000;1;11477

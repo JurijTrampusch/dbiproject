@@ -1,0 +1,108 @@
+# BeatBase – Datenbanken für den Vergleich PostgreSQL vs. MongoDB
+#   docker compose up -d                    → PostgreSQL + MongoDB
+#   docker compose --profile tools up -d    → zusätzlich mongo-express (8081) und pgAdmin (5050)
+#
+# Host-Ports 15432 / 37017 statt 5432 / 27017, damit lokal installierte DBs nicht stören.
+#
+# Fairness: Beide DBs bekommen gleich viel Cache (1 GB). Ohne diese Einstellung hätte PostgreSQL
+# nur 128 MB shared_buffers, MongoDB dagegen standardmäßig ~50 % des RAMs als WiredTiger-Cache.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: beatbase-postgres
+    environment:
+      POSTGRES_DB: beatbase
+      POSTGRES_USER: beatbase
+      POSTGRES_PASSWORD: beatbase
+    command: >
+      postgres
+        -c shared_buffers=1GB
+        -c work_mem=64MB
+        -c maintenance_work_mem=256MB
+        -c max_wal_size=4GB
+    ports:
+      - "15432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U beatbase -d beatbase"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mongo:
+    image: mongo:7
+    container_name: beatbase-mongo
+    # Single-Node-Replica-Set: nötig für Change Streams (Live-Dashboard, Bonus B8)
+    command: ["--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "1"]
+    ports:
+      - "37017:27017"
+    volumes:
+      - mongodata:/data/db
+    healthcheck:
+      # initialisiert das Replica-Set beim ersten Start automatisch
+      test: >
+        mongosh --quiet --eval "try { rs.status().ok } catch (e) {
+          rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'localhost:27017'}]}).ok }"
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+
+  # App im Docker-Netzwerk (empfohlen für Benchmarks, siehe Dockerfile):
+  #   docker compose --profile app up -d app                               → Webserver + Frontend auf :8080
+  #   docker compose run --rm app --mode=benchmark --all                   → Benchmark, Ergebnisse in ./results
+  app:
+    build: .
+    image: beatbase-app
+    profiles: ["app"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/beatbase?reWriteBatchedInserts=true
+      SPRING_DATA_MONGODB_URI: mongodb://mongo:27017/beatbase?directConnection=true
+      TZ: Europe/Vienna
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./results:/app/results
+
+  # K6-Lasttests gegen die App im Docker-Netzwerk (App muss laufen):
+  #   docker compose --profile k6 run --rm k6 run /scripts/read.js
+  k6:
+    image: grafana/k6:0.54.0
+    profiles: ["k6"]
+    environment:
+      BASE_URL: http://app:8080
+    volumes:
+      - ./k6:/scripts
+      - ./results:/results
+
+  mongo-express:
+    image: mongo-express:1
+    profiles: ["tools"]
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongo:27017/?directConnection=true
+      ME_CONFIG_BASICAUTH: "false"
+    ports:
+      - "8081:8081"
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    profiles: ["tools"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@beatbase.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+
+volumes:
+  pgdata:
+  mongodata:

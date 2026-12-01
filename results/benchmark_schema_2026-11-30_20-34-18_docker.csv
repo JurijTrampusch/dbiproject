@@ -1,0 +1,7 @@
+Gruppe;Operation;Skalierung;Variante;Median (ms);Mittelwert (ms);Min (ms);Max (ms);StdAbw (ms);Läufe;Ergebnis-Anzahl
+schema;Insert (Bulk);1000;ohne-validator;60,672;61,943;52,832;72,324;8,008;3;1000
+schema;Insert (Bulk);1000;mit-validator;79,282;77,037;72,051;79,779;3,532;3;1000
+schema;Insert (Bulk);10000;ohne-validator;564,174;570,309;560,670;586,083;11,245;3;10000
+schema;Insert (Bulk);10000;mit-validator;777,100;782,440;776,707;793,514;7,832;3;10000
+schema;Insert (Bulk);100000;ohne-validator;6658,112;6672,886;6619,412;6741,135;50,779;3;100000
+schema;Insert (Bulk);100000;mit-validator;8676,980;8645,063;8328,943;8929,265;246,118;3;100000

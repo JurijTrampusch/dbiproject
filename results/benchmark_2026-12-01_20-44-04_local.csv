@@ -1,0 +1,67 @@
+Gruppe;Operation;Skalierung;Variante;Median (ms);Mittelwert (ms);Min (ms);Max (ms);StdAbw (ms);Läufe;Ergebnis-Anzahl
+crud;Ping (Round-Trip);100;mongo;0,253;0,300;0,180;1,250;0,224;20;1
+crud;Insert (Bulk);100;mongo;11,216;11,285;11,096;11,544;0,190;3;100
+crud;Find a) alle (vollständig);100;mongo;3,928;3,903;3,616;4,106;0,181;5;100
+crud;Find b) Filter (public, AT);100;mongo;1,242;1,468;1,024;2,335;0,462;5;6
+crud;Find c) Filter + Projektion;100;mongo;0,663;1,147;0,570;2,687;0,802;5;6
+crud;Find d) Filter + Projektion + Sort;100;mongo;1,326;1,486;1,056;2,518;0,530;5;6
+crud;Aggregation Top-10 Künstler/Land;100;mongo;1,677;1,858;1,573;2,667;0,409;5;35
+crud;Update mit Filter (Owner);100;mongo;2,986;3,062;2,168;3,742;0,548;5;9
+crud;Update ohne Filter (isPublic);100;mongo;4,045;4,255;3,644;5,470;0,638;5;100
+crud;Update Künstler umbenennen;100;mongo;4,739;4,603;4,022;5,122;0,461;5;95
+crud;Delete mit Filter (trackCount < 8);100;mongo;3,179;3,374;3,063;3,879;0,360;3;7
+crud;Ping (Round-Trip);100;mongo-ref;0,301;0,355;0,224;1,227;0,214;20;1
+crud;Insert (Bulk);100;mongo-ref;22,585;22,980;20,747;25,609;2,004;3;100
+crud;Find a) alle (vollständig);100;mongo-ref;11,439;11,594;11,251;12,150;0,359;5;100
+crud;Find b) Filter (public, AT);100;mongo-ref;2,989;3,194;2,855;3,989;0,415;5;6
+crud;Find c) Filter + Projektion;100;mongo-ref;2,996;3,188;2,793;4,076;0,455;5;6
+crud;Find d) Filter + Projektion + Sort;100;mongo-ref;2,821;2,971;2,683;3,711;0,376;5;6
+crud;Aggregation Top-10 Künstler/Land;100;mongo-ref;18,598;18,667;17,568;20,483;1,033;5;35
+crud;Update mit Filter (Owner);100;mongo-ref;4,003;4,208;3,039;6,568;1,251;5;9
+crud;Update ohne Filter (isPublic);100;mongo-ref;3,967;4,015;3,675;4,583;0,337;5;100
+crud;Update Künstler umbenennen;100;mongo-ref;3,752;3,548;3,030;3,943;0,391;5;1
+crud;Delete mit Filter (trackCount < 8);100;mongo-ref;3,773;3,623;3,085;4,010;0,392;3;7
+crud;Ping (Round-Trip);1000;mongo;0,255;0,346;0,181;1,572;0,296;20;1
+crud;Insert (Bulk);1000;mongo;55,397;56,723;55,007;59,765;2,157;3;1000
+crud;Find a) alle (vollständig);1000;mongo;28,353;28,045;26,281;29,115;0,992;5;1000
+crud;Find b) Filter (public, AT);1000;mongo;3,413;3,714;3,261;4,960;0,635;5;81
+crud;Find c) Filter + Projektion;1000;mongo;1,131;1,450;0,960;2,921;0,743;5;81
+crud;Find d) Filter + Projektion + Sort;1000;mongo;1,334;1,524;1,060;2,631;0,573;5;81
+crud;Aggregation Top-10 Künstler/Land;1000;mongo;6,853;7,048;6,644;7,985;0,477;5;90
+crud;Update mit Filter (Owner);1000;mongo;4,044;3,942;3,600;4,227;0,277;5;14
+crud;Update ohne Filter (isPublic);1000;mongo;9,256;9,366;8,669;10,063;0,527;5;1000
+crud;Update Künstler umbenennen;1000;mongo;9,350;9,601;9,024;10,620;0,591;5;341
+crud;Delete mit Filter (trackCount < 8);1000;mongo;5,067;5,313;5,023;5,850;0,380;3;121
+crud;Ping (Round-Trip);1000;mongo-ref;0,133;0,196;0,113;1,008;0,191;20;1
+crud;Insert (Bulk);1000;mongo-ref;60,149;60,228;59,516;61,021;0,617;3;1000
+crud;Find a) alle (vollständig);1000;mongo-ref;111,522;111,694;109,967;113,864;1,575;5;1000
+crud;Find b) Filter (public, AT);1000;mongo-ref;20,133;20,211;19,386;21,636;0,772;5;81
+crud;Find c) Filter + Projektion;1000;mongo-ref;16,432;16,644;16,172;17,675;0,529;5;81
+crud;Find d) Filter + Projektion + Sort;1000;mongo-ref;16,059;16,498;15,859;17,766;0,717;5;81
+crud;Aggregation Top-10 Künstler/Land;1000;mongo-ref;177,542;178,281;175,845;181,218;1,956;5;90
+crud;Update mit Filter (Owner);1000;mongo-ref;2,889;3,088;2,057;4,662;0,853;5;14
+crud;Update ohne Filter (isPublic);1000;mongo-ref;8,992;9,169;8,947;9,567;0,248;5;1000
+crud;Update Künstler umbenennen;1000;mongo-ref;1,956;2,445;1,908;3,926;0,775;5;1
+crud;Delete mit Filter (trackCount < 8);1000;mongo-ref;7,081;6,799;6,204;7,112;0,421;3;121
+crud;Ping (Round-Trip);10000;mongo;0,125;0,185;0,104;1,046;0,202;20;1
+crud;Insert (Bulk);10000;mongo;607,445;651,351;565,698;780,912;93,185;3;10000
+crud;Find a) alle (vollständig);10000;mongo;427,679;402,459;317,379;477,030;66,214;5;10000
+crud;Find b) Filter (public, AT);10000;mongo;34,885;34,778;33,607;35,925;0,997;5;1045
+crud;Find c) Filter + Projektion;10000;mongo;6,693;6,816;6,190;7,867;0,563;5;1045
+crud;Find d) Filter + Projektion + Sort;10000;mongo;7,255;7,377;6,910;8,348;0,518;5;1045
+crud;Aggregation Top-10 Künstler/Land;10000;mongo;62,481;62,580;59,385;65,108;1,866;5;90
+crud;Update mit Filter (Owner);10000;mongo;7,254;7,410;6,439;8,904;0,812;5;14
+crud;Update ohne Filter (isPublic);10000;mongo;65,779;67,864;62,855;80,713;6,535;5;10000
+crud;Update Künstler umbenennen;10000;mongo;33,839;33,762;32,266;35,935;1,262;5;562
+crud;Delete mit Filter (trackCount < 8);10000;mongo;14,747;20,705;13,343;34,024;9,436;3;1161
+crud;Ping (Round-Trip);10000;mongo-ref;0,113;0,176;0,099;1,078;0,212;20;1
+crud;Insert (Bulk);10000;mongo-ref;582,869;592,677;569,162;625,999;24,218;3;10000
+crud;Find a) alle (vollständig);10000;mongo-ref;1278,998;1301,183;1269,627;1393,728;46,613;5;10000
+crud;Find b) Filter (public, AT);10000;mongo-ref;271,558;326,562;247,349;437,548;81,148;5;1045
+crud;Find c) Filter + Projektion;10000;mongo-ref;192,280;191,596;187,005;195,136;2,657;5;1045
+crud;Find d) Filter + Projektion + Sort;10000;mongo-ref;207,990;205,563;196,018;217,483;8,197;5;1045
+crud;Aggregation Top-10 Künstler/Land;10000;mongo-ref;1905,209;1942,235;1894,214;2086,173;72,687;5;90
+crud;Update mit Filter (Owner);10000;mongo-ref;3,482;3,547;2,227;5,131;0,978;5;14
+crud;Update ohne Filter (isPublic);10000;mongo-ref;63,302;62,867;59,041;68,834;3,591;5;10000
+crud;Update Künstler umbenennen;10000;mongo-ref;1,966;2,148;1,583;3,174;0,538;5;1
+crud;Delete mit Filter (trackCount < 8);10000;mongo-ref;33,137;32,650;31,504;33,310;0,813;3;1161

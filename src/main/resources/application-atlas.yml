@@ -1,0 +1,12 @@
+# Profil "atlas" (Bonus B3): MongoDB Atlas (Free Tier M0) statt lokaler Instanz.
+# Die Verbindungs-URI kommt NUR aus einer Umgebungsvariable, damit keine Zugangsdaten im Repo landen:
+#   PowerShell:  $env:ATLAS_URI = "mongodb+srv://<user>:<pw>@<cluster>.mongodb.net/beatbase?retryWrites=true&w=majority"
+#   Bash:        export ATLAS_URI="mongodb+srv://..."
+spring:
+  data:
+    mongodb:
+      uri: ${ATLAS_URI}
+beatbase:
+  profile-note: atlas
+  live:
+    enabled: true   # Atlas ist immer ein Replica-Set, Change Streams funktionieren dort ebenfalls

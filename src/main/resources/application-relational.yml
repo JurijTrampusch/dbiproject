@@ -1,0 +1,5 @@
+# Profil "relational": nur die PostgreSQL-Variante ist für REST/Benchmark aktiv.
+# Profile sind kombinierbar, z. B. --spring.profiles.active=relational,mongo-embedded
+# Ohne Varianten-Profil sind alle drei Varianten aktiv.
+beatbase:
+  profile-note: relational

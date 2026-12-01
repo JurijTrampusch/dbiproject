@@ -1,0 +1,3 @@
+# Profil "mongo-embedded": MongoDB mit Embedded-Modell (Collection playlists in DB beatbase).
+beatbase:
+  profile-note: mongo-embedded
